@@ -88,6 +88,7 @@ BOARD_MOT_DP_GROUP_SIZE := 9458155520 # (BOARD_SUPER_PARTITION_SIZE - 4 MiB)
 
 # Properties
 TARGET_PRODUCT_PROP += $(DEVICE_PATH)/properties/product.prop
+TARGET_SYSTEM_EXT_PROP += $(DEVICE_PATH)/properties/system_ext.prop
 TARGET_VENDOR_PROP += $(DEVICE_PATH)/properties/vendor.prop
 
 # Security patch level & AVB
