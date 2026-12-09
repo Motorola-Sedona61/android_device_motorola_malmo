@@ -1,12 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
-     SPDX-FileCopyrightText: The LineageOS Project
-     SPDX-License-Identifier: Apache-2.0
--->
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <dimen name="physical_power_button_center_screen_location_y">624.0px</dimen>
-
-    <dimen name="physical_fingerprint_sensor_center_screen_location_x">720px</dimen>
-
+    <dimen name="physical_power_button_center_screen_location_y">936.0px</dimen>
+    <dimen name="physical_fingerprint_sensor_center_screen_location_x">1080px</dimen>
     <dimen name="physical_fingerprint_sensor_center_screen_location_y">@dimen/physical_power_button_center_screen_location_y</dimen>
 </resources>

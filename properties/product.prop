@@ -1,3 +1,2 @@
-# e-SIM
-masterclear.allow_retain_esim_profiles_after_fdr=true
+# Radio
 ro.telephony.esim_slot_id=1

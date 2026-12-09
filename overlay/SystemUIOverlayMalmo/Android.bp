@@ -4,6 +4,6 @@
 //
 
 runtime_resource_overlay {
-    name: "SystemUIOverlayFogos",
+    name: "SystemUIOverlayMalmo",
     vendor: true,
 }

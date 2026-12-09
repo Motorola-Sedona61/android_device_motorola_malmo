@@ -1,13 +1,79 @@
+# Audio
+aaudio.mmap_exclusive_policy=1
+aaudio.mmap_policy=1
+audio.record.delay=100
+persist.audio.fluence.speaker=true
+persist.audio.fluence.voicecall=true
+persist.audio.fluence.voicerec=false
+persist.vendor.audio.fluence.speaker=true
 persist.vendor.audio.fluence.voicecomm=true
-persist.vendor.audio.stereo_speaker.spin.enable=true
-persist.vendor.audio.voicecall.speaker.stereo=true
-persist.vendor.camera.physical.num=3
-persist.vendor.sensors.enable.mag_filter=true
+ro.qc.sdk.audio.fluencetype=none
+ro.qc.sdk.audio.ssr=false
+ro.vendor.audio.crystal_talk.supported=true
+ro.vendor.audio.crystal_talk_record.2mic.supported=false
+ro.vendor.audio.crystal_talk_record.max_rate=16000
+ro.vendor.audio.crystal_talk_record.supported=false
+vendor.audio.adm.buffering.ms=2
+vendor.audio.c2.preferred=true
+vendor.audio.compress_capture.aac=true
+vendor.audio.compress_capture.enabled=true
+vendor.audio.dolby.ds2.enabled=false
+vendor.audio.dolby.ds2.hardbypass=false
+vendor.audio.enable.mirrorlink=false
+vendor.audio.feature.anc_headset.enable=true
+vendor.audio.feature.battery_listener.enable=true
+vendor.audio.feature.dynamic_ecns.enable=true
+vendor.audio.flac.sw.decoder.24bit=true
+vendor.audio.gsl.shmem.dmaheap.uncached=true
+vendor.audio.hal.boot.timeout.ms=20000
+vendor.audio.hw.aac.encoder=false
+vendor.audio.offload.multiaac.enable=true
+vendor.audio.offload.passthrough=false
+vendor.audio.offload.track.enable=true
+vendor.audio.parser.ip.buffer.size=262144
+vendor.audio.safx.pbe.enabled=false
+vendor.audio.use.sw.alac.decoder=true
+vendor.audio.use.sw.ape.decoder=true
+vendor.audio.use.sw.mpegh.decoder=true
+vendor.audio.volume.headset.gain.depcal=true
+vendor.qc2audio.per_frame.flac.dec.enabled=true
+vendor.qc2audio.suspend.enabled=true
+
+# Bluetooth
+persist.bluetooth.a2dp_offload.disabled=false
+
+# Camera
+persist.vendor.camera.ois.type=1
+persist.vendor.camera.physical.num=4
+vendor.camera.aux.logicalCamPackagelist=NULL
+
+# Display
+vendor.display.disable_sdr_dimming=0
+vendor.display.enable_brightness_drm_prop=1
+vendor.display.foss.config=1
+
+# DPM
+persist.vendor.dpm.feature=1
+persist.vendor.dpm.vndr.feature=11
+persist.vendor.dpm.vndr.halservice.enable=1
+persist.vendor.dpm.vndr.idletimer.mode=default
+
+# Graphics
+debug.sf.auto_latch_unsignaled=1
+debug.sf.disable_client_composition_cache=1
+debug.sf.earlyGl.sf.duration=10500000
+debug.sf.enable_gl_backpressure=1
+debug.sf.enable_hwc_vds=0
+debug.sf.latch_unsignaled=0
+debug.sf.predict_hwc_composition_strategy=0
+ro.surface_flinger.has_wide_color_display=true
+ro.surface_flinger.supports_background_blur=0
+ro.surface_flinger.wcg_composition_dataspace=143261696
+ro.vendor.display.foss=1
+
+# Perf
+ro.vendor.extension_library=libqti-perfd-client.so
+
+# Sensors
 persist.vendor.sensors.mot_tap=true
-ro.surface_flinger.has_wide_color_display=false
-ro.vendor.display.foss=0
-ro.vendor.sensors.prox_for_call=true
-ro.vendor.usb.support_analog_audio=false
-vendor.display.disable_sdr_dimming=1
-vendor.display.enable_brightness_drm_prop=0
-vendor.display.foss.config=0
+persist.vendor.sensors.enable.mag_filter=true

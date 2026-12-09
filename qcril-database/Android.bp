@@ -1,0 +1,38 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+filegroup {
+    name: "rildb_config_sql_files_malmo",
+    srcs: [
+        "config/0015.1_config.sql",
+    ],
+}
+
+genrule {
+    name: "qcril_config_database_malmo",
+    enabled: true,
+    srcs: [
+        "//vendor/motorola/malmo:proprietary_rildb_other_sql_files",
+        "//vendor/motorola/malmo:proprietary_rildb_ecc_sql_files",
+        "//vendor/motorola/malmo:proprietary_rildb_config_sql_files",
+        ":rildb_config_sql_files_malmo",
+    ],
+    tools: [
+        "generate_qcril_db",
+    ],
+    cmd: "$(location generate_qcril_db) $(out) $(in)",
+    out: ["qcrilNr.db"],
+}
+
+prebuilt_etc {
+    name: "qcrilNrDb_malmo",
+    filename: "qcrilNr.db",
+    src: ":qcril_config_database_malmo",
+    relative_install_path: "qcril_database",
+    vendor: true,
+    required: [
+        "0015.1_config.sql",
+    ],
+}
