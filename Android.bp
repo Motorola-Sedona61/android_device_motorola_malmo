@@ -9,3 +9,10 @@ soong_namespace {
         "hardware/motorola",
     ],
 }
+
+install_symlink {
+    name: "firmware_bdwlan_malmo_symlink",
+    vendor: true,
+    installed_location: "firmware/bdwlan.bin",
+    symlink_target: "/vendor/firmware_mnt/image/bdwlan_malmo_ipa.bin",
+}
