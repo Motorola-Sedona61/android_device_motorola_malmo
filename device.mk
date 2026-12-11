@@ -8,6 +8,7 @@ PRODUCT_SOONG_NAMESPACES += $(LOCAL_PATH)
 
 # Feature flags for sm6375-common
 SM6375_AUDIO_LEGACY_APR := false
+SM6375_CAMERA_LEGACY_HIDL := false
 SM6375_NFC_TYPE := nxp
 SM6375_LEGACY_VENDOR_STACK := false
 SM6375_FSTAB := $(LOCAL_PATH)/init/etc/fstab.qcom
