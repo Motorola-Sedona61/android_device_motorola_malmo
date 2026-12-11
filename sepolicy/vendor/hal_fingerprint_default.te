@@ -1,0 +1,9 @@
+# Allow stock fingerprint HALs to access calibration files in /mnt/vendor/persist
+allow hal_fingerprint_default mnt_vendor_file:dir search;
+allow hal_fingerprint_default vendor_persist_fps_file:dir create_dir_perms;
+allow hal_fingerprint_default vendor_persist_fps_file:file create_file_perms;
+allow hal_fingerprint_default fingerprint_vendor_data_file:file create_file_perms;
+
+# Allow optical UDFPS HAL to toggle HBM via Motorola AIDL display panel service
+binder_call(hal_fingerprint_default, hal_display_panel_default)
+allow hal_fingerprint_default hal_display_panel_service:service_manager find;
