@@ -55,6 +55,7 @@ PRODUCT_PACKAGES += \
 # Display
 TARGET_SCREEN_DENSITY := 400
 $(call soong_config_set,qtidisplay,allocator_aidl_only,true)
+$(call soong_config_set,qtidisplay,venus_nv12_128,true)
 
 # eUICC
 PRODUCT_PACKAGES += \
