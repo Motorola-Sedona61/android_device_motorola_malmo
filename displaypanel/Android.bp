@@ -1,0 +1,18 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_library_shared {
+    name: "displaypanel.default",
+    vendor: true,
+    relative_install_path: "hw",
+    compile_multilib: "64",
+    srcs: ["displaypanel.c"],
+    shared_libs: ["liblog"],
+    header_libs: ["libhardware_headers"],
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+}
