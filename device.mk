@@ -11,7 +11,7 @@ SM6375_AUDIO_LEGACY_APR := false
 SM6375_CAMERA_LEGACY_HIDL := false
 SM6375_NFC_TYPE := nxp
 SM6375_LEGACY_VENDOR_STACK := false
-SM6375_FSTAB := $(LOCAL_PATH)/init/etc/fstab.qcom
+SM6375_FSTAB_FILE := $(LOCAL_PATH)/init/etc/fstab.qcom
 
 # Select the board power profile before the inherited common default.
 PRODUCT_COPY_FILES += \
