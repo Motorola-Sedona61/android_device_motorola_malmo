@@ -55,21 +55,21 @@ _Static_assert(DRM_IOCTL_SET_PANEL_FEATURE == 0xc008649f,
 
 typedef struct displaypanel_device {
     struct hw_device_t common;
+    int32_t (*setMode)(struct displaypanel_device* dev, int32_t mode);
     int32_t (*setColor)(struct displaypanel_device* dev, int32_t color);
     int32_t (*setDcMode)(struct displaypanel_device* dev, int32_t dcMode);
-    int32_t (*setMode)(struct displaypanel_device* dev, int32_t mode);
     void (*registerVideoCallback)(void (*cb)(int32_t));
     int32_t (*setValue)(struct displaypanel_device* dev, int32_t state, int32_t value);
 } displaypanel_device_t;
 
 _Static_assert(offsetof(displaypanel_device_t, common.close) == 0x70,
                "hw_device_t::close offset mismatch");
-_Static_assert(offsetof(displaypanel_device_t, setColor) == 0x78,
-               "setColor offset mismatch");
-_Static_assert(offsetof(displaypanel_device_t, setDcMode) == 0x80,
-               "setDcMode offset mismatch");
-_Static_assert(offsetof(displaypanel_device_t, setMode) == 0x88,
+_Static_assert(offsetof(displaypanel_device_t, setMode) == 0x78,
                "setMode offset mismatch");
+_Static_assert(offsetof(displaypanel_device_t, setColor) == 0x80,
+               "setColor offset mismatch");
+_Static_assert(offsetof(displaypanel_device_t, setDcMode) == 0x88,
+               "setDcMode offset mismatch");
 _Static_assert(offsetof(displaypanel_device_t, registerVideoCallback) == 0x90,
                "registerVideoCallback offset mismatch");
 _Static_assert(offsetof(displaypanel_device_t, setValue) == 0x98,
