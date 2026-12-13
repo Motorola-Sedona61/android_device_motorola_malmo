@@ -7,7 +7,6 @@ DEVICE_PATH := device/motorola/malmo
 
 # Common tree feature flags
 SM6375_AUDIO_LEGACY_APR := false
-SM6375_NFC_TYPE := nxp
 SM6375_LEGACY_VENDOR_STACK := false
 
 # Kernel (prebuilt RETIN GKI 6.1.145)
