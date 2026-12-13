@@ -63,7 +63,8 @@ $(call soong_config_set,qtidisplay,allocator_aidl_only,true)
 $(call soong_config_set,qtidisplay,venus_nv12_128,true)
 
 PRODUCT_PACKAGES += \
-    displaypanel.default
+    displaypanel.default \
+    fodbridge
 
 # eUICC
 PRODUCT_PACKAGES += \

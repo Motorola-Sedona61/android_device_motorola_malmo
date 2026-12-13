@@ -248,3 +248,9 @@ on moto-charger
 
 on property:ro.boot.secure_hardware=1 && property:ro.build.type=user && property:vendor.post_boot.parsed=1
     write /proc/sys/walt/panic_on_walt_bug 0x4544DE18
+
+# Touchscreen off-screen gestures (touchscreen_mmi): 17 = zero tap (finger on UDFPS),
+# 49 = double tap. Both feed Motorola's dt-gesture sensor.
+on property:sys.boot_completed=1
+    write /sys/class/touchscreen/primary/gesture 17
+    write /sys/class/touchscreen/primary/gesture 49

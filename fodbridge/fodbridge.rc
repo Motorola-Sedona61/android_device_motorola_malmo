@@ -1,0 +1,37 @@
+# anc_fps_mmi (driver JIIOV) esta en modules.blocklist.malmo: no se carga con los demas modulos
+# sino desde init.oem.fingerprint2.sh, que fija vendor.hw.fps.ident=jiiov cuando el sensor
+# responde. netlink_event solo existe a partir de ese momento; en "on boot" todavia no esta.
+#
+# malmo sale con dos sensores de huella: JIIOV (anc_fps_mmi, jv_hal) o Goodix (goodix_fod_mmi,
+# goodix_hal). fodbridge solo hace falta con JIIOV; el HAL de Goodix gestiona el HBM y el toque
+# por su cuenta, y si fodbridge corriera ahi encenderia el HBM dos veces. Por eso esta "disabled"
+# y solo arranca cuando el script identifica un JIIOV.
+on property:vendor.hw.fps.ident=jiiov
+    chown system system /sys/devices/platform/soc/soc:jiiov_fp/netlink_event
+    chmod 0220 /sys/devices/platform/soc/soc:jiiov_fp/netlink_event
+    start vendor.fodbridge
+
+service vendor.fodbridge /vendor/bin/fodbridge
+    class late_start
+    user system
+    group system
+    disabled
+
+# Atenuacion DC del panel (evita el parpadeo PWM con brillo bajo). En stock la activa el ajuste
+# de Moto. El panel la pierde en cada encendido de pantalla, asi que se reaplica cada vez que
+# system_server marca la pantalla encendida (debug.tracing.screen_state=2).
+# Para desactivarla: setprop persist.vendor.panel.dc 0
+service vendor.paneldc /vendor/bin/fodbridge -c ${persist.vendor.panel.dc:-1}
+    user system
+    group system
+    oneshot
+    disabled
+
+on property:sys.boot_completed=1
+    start vendor.paneldc
+
+on property:persist.vendor.panel.dc=*
+    start vendor.paneldc
+
+on property:debug.tracing.screen_state=2
+    start vendor.paneldc
