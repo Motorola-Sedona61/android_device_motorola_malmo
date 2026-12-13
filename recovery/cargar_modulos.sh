@@ -22,11 +22,19 @@ while [ ! -e "/sys/bus/platform/devices/$DWC3_MSM/mode" ] && [ $i -lt 50 ]; do
     sleep 0.1
     i=$((i + 1))
 done
+SWITCHED_PERIPHERAL=0
 if [ -e "/sys/bus/platform/devices/$DWC3_MSM/mode" ]; then
-    echo peripheral > "/sys/bus/platform/devices/$DWC3_MSM/mode"
+    CUR_MODE=$(cat "/sys/bus/platform/devices/$DWC3_MSM/mode" 2>/dev/null)
+    if [ "$CUR_MODE" != "peripheral" ]; then
+        echo peripheral > "/sys/bus/platform/devices/$DWC3_MSM/mode"
+        SWITCHED_PERIPHERAL=1
+    fi
 fi
 
-# 3. Bind UDC right away if init already set sys.usb.config before UDC existed
+# 3. Ensure UDC is bound after init configures the USB gadget function.
+#    Waiting only for /sys/class/udc/$C can race ahead of ffs.ready=1 or
+#    before init finishes creating configs/b.1/f1; wait for both UDC and
+#    a configured gadget before binding or rebinding after peripheral switch.
 C=$(getprop sys.usb.controller)
 [ -n "$C" ] || C=4e00000.dwc3
 i=0
@@ -34,11 +42,29 @@ while [ ! -e "/sys/class/udc/$C" ] && [ $i -lt 50 ]; do
     sleep 0.1
     i=$((i + 1))
 done
-if [ -z "$(cat /config/usb_gadget/g1/UDC 2>/dev/null)" ] && \
-   [ "$(getprop sys.usb.ffs.ready)" = 1 ]; then
-    case "$(getprop sys.usb.config)" in
-        adb|sideload|fastboot) echo "$C" > /config/usb_gadget/g1/UDC ;;
-    esac
+
+if [ -e "/sys/class/udc/$C" ]; then
+    i=0
+    while [ $i -lt 50 ]; do
+        USB_CFG=$(getprop sys.usb.config)
+        FFS_READY=$(getprop sys.usb.ffs.ready)
+        GADGET_CFG=$(cat /config/usb_gadget/g1/configs/b.1/strings/0x409/configuration 2>/dev/null)
+        case "$USB_CFG:$FFS_READY:$GADGET_CFG" in
+            adb:1:adb|sideload:1:adb|fastboot:1:fastboot)
+                CUR_UDC=$(cat /config/usb_gadget/g1/UDC 2>/dev/null)
+                if [ -z "$CUR_UDC" ]; then
+                    echo "$C" > /config/usb_gadget/g1/UDC
+                elif [ "$SWITCHED_PERIPHERAL" = 1 ]; then
+                    # Init bound UDC before dwc3-msm entered peripheral mode; rebind to enumerate.
+                    echo none > /config/usb_gadget/g1/UDC
+                    echo "$C" > /config/usb_gadget/g1/UDC
+                fi
+                break
+                ;;
+        esac
+        sleep 0.1
+        i=$((i + 1))
+    done
 fi
 
 # 4. Load touch and parallel-charger modules (parallel charger waits for smb5 battery)
