@@ -1,0 +1,14 @@
+# The NXP package installs its service in vendor. Override it from ODM
+# so early_hal cannot start it on boards without an NFC controller.
+service vendor.nfc_hal_service /vendor/bin/hw/android.hardware.nfc-service.nxp
+    override
+    disabled
+    class early_hal
+    user nfc
+    group nfc drmrpc system
+
+on post-fs && property:ro.vendor.hw.nfc=nq
+    start vendor.nfc_hal_service
+
+on post-fs && property:ro.vendor.hw.nfc=ese_nq
+    start vendor.nfc_hal_service
