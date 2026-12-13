@@ -6,6 +6,8 @@
 # Soong namespaces: keep board modules ahead of inherited common modules.
 PRODUCT_SOONG_NAMESPACES += $(LOCAL_PATH)
 
+BOARD_SHIPPING_API_LEVEL := 34
+
 # Feature flags for sm6375-common
 SM6375_AUDIO_LEGACY_APR := false
 SM6375_CAMERA_LEGACY_HIDL := false
@@ -27,7 +29,6 @@ PRODUCT_PACKAGES += \
 $(call inherit-product, frameworks/native/build/phone-xhdpi-6144-dalvik-heap.mk)
 
 # API levels
-BOARD_SHIPPING_API_LEVEL := 34
 PRODUCT_SHIPPING_API_LEVEL := 34
 
 # Audio (AudioReach)
