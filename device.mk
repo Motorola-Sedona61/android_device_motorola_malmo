@@ -14,6 +14,7 @@ SM6375_CAMERA_LEGACY_HIDL := false
 SM6375_USES_SEC_NFC := false
 SM6375_LEGACY_VENDOR_STACK := false
 SM6375_FSTAB_FILE := $(LOCAL_PATH)/init/etc/fstab.qcom
+SM6375_RECOVERY_INIT := $(LOCAL_PATH)/recovery/init.recovery.qcom.rc
 
 # Select the board power profile before the inherited common default.
 PRODUCT_COPY_FILES += \
