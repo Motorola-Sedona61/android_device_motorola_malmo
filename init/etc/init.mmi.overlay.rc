@@ -14,7 +14,9 @@ on late-init
 
 
 on fs
-    exec_background u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor/lib/modules goodix_brl_mmi focaltech_v3_4 sx937x_sar awinic_sar aw_haptic_hv_v1_5
+    exec_background u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor/lib/modules goodix_brl_mmi focaltech_v3_4 sx937x_sar awinic_sar
+    # Load vibrator synchronously so /sys/class/leds/vibrator is ready before HAL startup
+    exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor/lib/modules aw_haptic_hv_v1_5
     #zram wb
     mount_all /vendor/etc/fstab.qcom.zram --early
 
@@ -167,6 +169,26 @@ on boot && property:ro.bootmode=mot-factory
     start vendor.netconfig
 
 on early-boot
+    # Ensure vibrator sysfs nodes are owned by system before class_start hal
+    chown system system /sys/class/leds/vibrator/state
+    chmod 0660 /sys/class/leds/vibrator/state
+    chown system system /sys/class/leds/vibrator/activate
+    chmod 0660 /sys/class/leds/vibrator/activate
+    chown system system /sys/class/leds/vibrator/duration
+    chmod 0660 /sys/class/leds/vibrator/duration
+    chown system system /sys/class/leds/vibrator/seq
+    chmod 0660 /sys/class/leds/vibrator/seq
+    chown system system /sys/class/leds/vibrator/extra
+    chmod 0660 /sys/class/leds/vibrator/extra
+    chown system system /sys/class/leds/vibrator/gain
+    chmod 0660 /sys/class/leds/vibrator/gain
+    chown system system /sys/class/leds/vibrator/strength
+    chmod 0660 /sys/class/leds/vibrator/strength
+    chown system system /sys/class/leds/vibrator/rtp
+    chmod 0660 /sys/class/leds/vibrator/rtp
+    chown system system /sys/class/leds/vibrator/rtp_interface
+    chmod 0660 /sys/class/leds/vibrator/rtp_interface
+
     # allow TCMD to access cci
     chown system camera /dev/cci_intf
     chmod 0660 /dev/cci_intf
