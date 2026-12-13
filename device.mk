@@ -73,7 +73,8 @@ PRODUCT_PACKAGES += \
     MotoEuicc
 
 PRODUCT_COPY_FILES += \
-    frameworks/native/data/etc/android.hardware.telephony.euicc.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/android.hardware.telephony.euicc.xml
+    $(LOCAL_PATH)/permissions/euicc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.euicc.xml \
+    frameworks/native/data/etc/android.hardware.telephony.euicc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/sku/android.hardware.telephony.euicc.xml
 
 # HIDL
 PRODUCT_PACKAGES += \
