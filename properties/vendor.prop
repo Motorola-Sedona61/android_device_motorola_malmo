@@ -38,6 +38,7 @@ vendor.audio.use.sw.mpegh.decoder=true
 vendor.audio.volume.headset.gain.depcal=true
 vendor.qc2audio.per_frame.flac.dec.enabled=true
 vendor.qc2audio.suspend.enabled=true
+ro.config.vc_call_vol_steps=8
 
 # Bluetooth
 persist.bluetooth.a2dp_offload.disabled=false
