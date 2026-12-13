@@ -69,6 +69,9 @@ persist.vendor.nfc.config_file_name=libnfc-nxp_SN220T.conf
 # Perf
 ro.vendor.extension_library=libqti-perfd-client.so
 
+# RFS
+ro.vendor.build.vendorprefix=/vendor
+
 # Sensors
 persist.vendor.sensors.mot_tap=true
 persist.vendor.sensors.enable.mag_filter=true
