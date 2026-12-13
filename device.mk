@@ -110,6 +110,24 @@ PRODUCT_PACKAGES += \
     SystemUIOverlayMalmo \
     WifiOverlayMalmo
 
+# Recovery: vendor_dlkm charger/USB/touch modules needed under fw_devlink.strict=1
+MALMO_RECOVERY_KERNEL_MODULES := \
+    sc8541_mmi_iio mmi_annotate mmi_info mmi_charger mmi-smbcharger-iio \
+    mmi_parallel_charger_iio sensors_class mmi_relay touchscreen_mmi goodix_brl_mmi
+
+MALMO_RECOVERY_TOUCH_FIRMWARE := \
+    goodix-tm-gt9916S-24062808-667BD9A9-malmo.bin \
+    tm_goodix_firmware.bin \
+    tm_goodix_cfg_group.bin \
+    goodix-csot-gt9916S-24062007-6673C366-malmo.bin \
+    csot_goodix_firmware.bin \
+    csot_goodix_cfg_group.bin
+
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/recovery/cargar_modulos.sh:$(TARGET_COPY_OUT_RECOVERY)/root/system/bin/cargar_modulos.sh \
+    $(foreach m,$(MALMO_RECOVERY_KERNEL_MODULES),$(LOCAL_PATH)/recovery/modules/$(m).ko:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib/modules-recovery/$(m).ko) \
+    $(foreach f,$(MALMO_RECOVERY_TOUCH_FIRMWARE),vendor/motorola/malmo/proprietary/vendor/firmware/$(f):$(TARGET_COPY_OUT_RECOVERY)/root/vendor/firmware/$(f))
+
 # Sensors
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.sensor.barometer.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.barometer.xml \
