@@ -26,16 +26,32 @@
         <item>20000</item>
         <item>30000</item>
     </integer-array>
-    <integer-array name="config_autoBrightnessLcdBacklightValues">
-        <item>10</item>
-        <item>20</item>
-        <item>40</item>
-        <item>70</item>
-        <item>110</item>
-        <item>160</item>
-        <item>200</item>
+    <array name="config_autoBrightnessDisplayValuesNits">
+        <item>5.0</item>
+        <item>10.0</item>
+        <item>18.0</item>
+        <item>30.0</item>
+        <item>50.0</item>
+        <item>80.0</item>
+        <item>130.0</item>
+        <item>220.0</item>
+        <item>340.0</item>
+        <item>450.0</item>
+        <item>560.0</item>
+        <item>660.0</item>
+        <item>740.0</item>
+        <item>800.0</item>
+    </array>
+    <integer-array name="config_screenBrightnessBacklight">
+        <item>0</item>
+        <item>158</item>
         <item>255</item>
     </integer-array>
+    <array name="config_screenBrightnessNits">
+        <item>2.0</item>
+        <item>500.0</item>
+        <item>800.0</item>
+    </array>
     <string name="config_mms_user_agent" translatable="false">Android-Mms/2.0</string>
     <string name="config_mms_user_agent_profile_url" translatable="false">http://www.google.com/oha/rdf/ua-profile-kila.xml</string>
     <string name="config_mainBuiltInDisplayCutout" translatable="false">M -38,0 L 38,0 L 38,108 L -38,108 Z</string>
