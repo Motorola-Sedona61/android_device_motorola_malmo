@@ -13,6 +13,9 @@ on late-init
     exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor/lib/modules moto_swap mmi-smbcharger-iio
 
 
+on init && property:ro.vendor.hw.nfc=ese_nq
+    setprop persist.vendor.nfc.config_file_name libnfc-nxp_SN220E.conf
+
 on fs
     exec_background u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor/lib/modules goodix_brl_mmi focaltech_v3_4 sx937x_sar awinic_sar
     # Load vibrator synchronously so /sys/class/leds/vibrator is ready before HAL startup
