@@ -141,7 +141,7 @@ class GestureSensors final : public ISensorsSubHal {
             event.sensorType = mSensors[handle - 1].type;
             event.timestamp = android::elapsedRealtimeNano();
             auto values = Gestures::coordinates(handle);
-            std::copy(values.begin(), values.end(), event.u.data.begin());
+            std::copy(values.begin(), values.end(), event.u.data.begin()event.u.data[0]);
             cb = mCallback;
         }
         cb->postEvents({event}, cb->createScopedWakelock(true));
