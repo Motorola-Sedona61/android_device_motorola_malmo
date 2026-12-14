@@ -20,6 +20,7 @@ from extract_utils.main import (
 )
 
 namespace_imports = [
+    'device/motorola/malmo',
     'device/motorola/sm6375-common',
     'vendor/motorola/sm6375-common',
     'hardware/qcom-caf/sm6375-6.1',
@@ -55,6 +56,15 @@ def fix_jiiov_touch(ctx, file, file_path, **kwargs):
         data = stream.read()
         if data.count(before) + data.count(after) != 1:
             raise ValueError('Unrecognized JIIOV getSensorProps, check the touch flags')
+        # Redirect only the service import. The shim calls the unmodified
+        # anc.hal entry point, so ELF dependency order does not matter.
+        symbol = b'AncExcuteCommand\x00'
+        wrapper = b'JiiExcuteCommand\x00'
+        if data.count(symbol) + data.count(wrapper) != 1:
+            raise ValueError('Unrecognized JIIOV command import')
+        if symbol in data:
+            stream.seek(data.index(symbol))
+            stream.write(wrapper)
         if before in data:
             stream.seek(data.index(before))
             stream.write(after)
@@ -62,7 +72,8 @@ def fix_jiiov_touch(ctx, file, file_path, **kwargs):
 
 blob_fixups: blob_fixups_user_type = {
     'vendor/bin/hw/android.hardware.biometrics.fingerprint@2.1-service-jv': blob_fixup()
-        .call(fix_jiiov_touch, need_tmp_dir=False),
+        .call(fix_jiiov_touch, need_tmp_dir=False)
+        .add_needed('libmalmo_jiiov.so'),
     (
         'vendor/bin/hw/vendor.qti.camera.provider-service_64',
         'vendor/lib64/camx.provider-impl.so',
