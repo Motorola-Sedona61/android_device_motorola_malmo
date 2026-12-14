@@ -45,7 +45,24 @@ lib_fixups: lib_fixups_user_type = {
 }
 
 
+def fix_jiiov_touch(ctx, file, file_path, **kwargs):
+    # getSensorProps packs navigation, detectInteraction, halHandlesDisplayTouches
+    # and halControlsIllumination into one word. Only the third byte is set.
+    # Clear it to enable AIDL onPointerDown/UpWithContext on stock LineageOS.
+    before = bytes.fromhex('2a 00 a0 52 e9 23 41 39 82 62 01 91 e1 e3 01 91')
+    after = bytes.fromhex('0a 00 a0 52') + before[4:]
+    with open(file_path, 'r+b') as stream:
+        data = stream.read()
+        if data.count(before) + data.count(after) != 1:
+            raise ValueError('Unrecognized JIIOV getSensorProps, check the touch flags')
+        if before in data:
+            stream.seek(data.index(before))
+            stream.write(after)
+
+
 blob_fixups: blob_fixups_user_type = {
+    'vendor/bin/hw/android.hardware.biometrics.fingerprint@2.1-service-jv': blob_fixup()
+        .call(fix_jiiov_touch, need_tmp_dir=False),
     (
         'vendor/bin/hw/vendor.qti.camera.provider-service_64',
         'vendor/lib64/camx.provider-impl.so',
