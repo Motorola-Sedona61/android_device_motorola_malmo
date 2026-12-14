@@ -1,0 +1,77 @@
+// SPDX-License-Identifier: Apache-2.0
+#pragma once
+
+#include <android/binder_ibinder.h>
+#include <android/binder_manager.h>
+#include <android/binder_parcel.h>
+#include <android/binder_status.h>
+#include <string.h>
+
+#define PANEL_SERVICE "com.motorola.hardware.display.panel.IDisplayPanel/default"
+#define PANEL_DESCRIPTOR "com.motorola.hardware.display.panel.IDisplayPanel"
+/* IDisplayPanel: setColor=3, setDcMode=4, setMode=5 (BpDisplayPanel::setMode -> transact 5) */
+#define TX_SET_DC_MODE 4
+#define TX_SET_MODE 5
+
+static AIBinder_Class* g_class;
+static AIBinder* g_panel;
+
+static void* cls_create(void* args) { return args; }
+static void cls_destroy(void* data) { (void)data; }
+static binder_status_t cls_transact(AIBinder* b, transaction_code_t c, const AParcel* in,
+                                    AParcel* out) {
+    (void)b; (void)c; (void)in; (void)out;
+    return STATUS_UNKNOWN_TRANSACTION;
+}
+
+static AIBinder* panel_get(void) {
+    if (g_panel) return g_panel;
+    AIBinder* b = AServiceManager_checkService(PANEL_SERVICE);
+    if (!b) {
+        ALOGW("%s no esta disponible", PANEL_SERVICE);
+        return NULL;
+    }
+    // The JIIOV service may already hold a typed proxy for this binder.
+    const auto* existing = AIBinder_getClass(b);
+    if (existing ? strcmp(AIBinder_Class_getDescriptor(existing), PANEL_DESCRIPTOR) != 0
+                 : !AIBinder_associateClass(b, g_class)) {
+        ALOGE("el descriptor de %s no coincide", PANEL_SERVICE);
+        AIBinder_decStrong(b);
+        return NULL;
+    }
+    g_panel = b;
+    return b;
+}
+
+static void panel_drop(void) {
+    if (g_panel) AIBinder_decStrong(g_panel);
+    g_panel = NULL;
+}
+
+static bool panel_call_int(transaction_code_t code, int mode) {
+    for (int attempt = 0; attempt < 2; attempt++) {
+        AIBinder* b = panel_get();
+        if (!b) return false;
+        AParcel* in = NULL;
+        AParcel* out = NULL;
+        binder_status_t st = AIBinder_prepareTransaction(b, &in);
+        if (st == STATUS_OK) st = AParcel_writeInt32(in, mode);
+        if (st == STATUS_OK) {
+            st = AIBinder_transact(b, code, &in, &out, 0); /* libera "in" */
+        } else if (in) {
+            AParcel_delete(in);
+        }
+        if (st == STATUS_OK) {
+            AStatus* status = NULL;
+            bool ok = AParcel_readStatusHeader(out, &status) == STATUS_OK && AStatus_isOk(status);
+            if (!ok) ALOGW("transaccion %u(%d) rechazada por el servicio del panel", code, mode);
+            if (status) AStatus_delete(status);
+            AParcel_delete(out);
+            return ok;
+        }
+        if (out) AParcel_delete(out);
+        ALOGW("transaccion %u(%d) fallo (%d), reconectando", code, mode, st);
+        panel_drop(); /* p.ej. DEAD_OBJECT si el servicio se reinicio */
+    }
+    return false;
+}
