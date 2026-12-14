@@ -9,4 +9,8 @@
 
     <!-- Panel local HBM handles illumination/dimming without a SystemUI dim layer -->
     <bool name="config_udfpsFrameworkDimming">false</bool>
+
+    <!-- The controller does not perform its own proximity check. -->
+    <bool name="doze_double_tap_proximity_check">true</bool>
+    <bool name="doze_long_press_proximity_check">true</bool>
 </resources>

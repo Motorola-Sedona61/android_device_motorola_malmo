@@ -62,9 +62,8 @@
     <bool name="config_screen_off_udfps_enabled">true</bool>
     <bool name="config_screen_off_udfps_default_on">true</bool>
 
-    <!-- Doze / touchscreen wake gestures -->
-    <string name="config_dozeDoubleTapSensorType" translatable="false">com.motorola.sensor.double_tap</string>
-    <string name="config_dozeUdfpsLongPressSensorType" translatable="false">com.motorola.sensor.double_tap</string>
-    <string name="config_dozeTapSensorType" translatable="false">com.motorola.sensor.double_tap</string>
+    <!-- Separate one-shot wake sensors from the touchscreen gesture sub-HAL. -->
+    <string name="config_dozeDoubleTapSensorType" translatable="false">org.lineageos.sensor.double_tap</string>
+    <string name="config_dozeUdfpsLongPressSensorType" translatable="false">org.lineageos.sensor.udfps</string>
     <bool name="config_dozeAlwaysOnDisplayAvailable">true</bool>
 </resources>
