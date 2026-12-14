@@ -656,12 +656,6 @@ vendor/etc/init/com.motorola.hardware.display.panel-service.rc
 vendor/etc/vintf/manifest/com.motorola.hardware.display.panel-service.xml
 vendor/lib64/com.motorola.hardware.display.panel-V1-ndk.so
 
-# Motorola Touch
-vendor/bin/hw/com.motorola.hardware.display.touch-service
-vendor/etc/init/com.motorola.hardware.display.touch-service.rc
-vendor/etc/vintf/manifest/com.motorola.hardware.display.touch.xml
-vendor/lib64/com.motorola.hardware.display.touch-V3-ndk.so
-
 # NFC configs
 vendor/etc/libnfc-SN220_19_2MHZ.conf
 vendor/etc/libnfc-SN220_38_4MHZ.conf

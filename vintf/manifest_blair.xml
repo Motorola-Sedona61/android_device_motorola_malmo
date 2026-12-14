@@ -31,11 +31,6 @@
         <transport>hwbinder</transport>
         <fqname>@1.0::IAnt/default</fqname>
     </hal>
-    <hal format="hidl" override="true">
-        <name>com.motorola.hardware.display.touch</name>
-        <transport>hwbinder</transport>
-        <fqname>@1.2::IMotTouch/default</fqname>
-    </hal>
     <hal format="hidl">
         <name>com.qualcomm.qti.dpm.api</name>
         <transport>hwbinder</transport>

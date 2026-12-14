@@ -1,20 +1,4 @@
 <compatibility-matrix version="8.0" type="framework">
-    <hal format="hidl">
-        <name>com.motorola.hardware.display.touch</name>
-        <version>1.0-4</version>
-        <interface>
-            <name>IMotTouch</name>
-            <instance>default</instance>
-        </interface>
-    </hal>
-    <hal format="aidl">
-        <name>com.motorola.hardware.display.touch</name>
-        <version>1-4</version>
-        <interface>
-            <name>IMotTouch</name>
-            <instance>default</instance>
-        </interface>
-    </hal>
     <hal format="aidl">
         <name>com.motorola.hardware.display.panel</name>
         <version>1-2</version>
