@@ -9,12 +9,4 @@
 
     <!-- Panel local HBM handles illumination/dimming without a SystemUI dim layer -->
     <bool name="config_udfpsFrameworkDimming">false</bool>
-
-    <!-- Keep the keyguard fingerprint icon always visible (matching stock) -->
-    <bool name="config_udfpsIconOnTouchOnly">false</bool>
-
-    <!-- Motorola touchscreen gesture sensor (touchscreen_mmi): 4 = double tap, 2 = zero tap -->
-    <string name="config_dozeGestureSensorType" translatable="false">com.motorola.sensor.double_tap</string>
-    <integer name="config_dozeGestureDoubleTapValue">4</integer>
-    <integer name="config_dozeGestureFingerDownValue">2</integer>
 </resources>
