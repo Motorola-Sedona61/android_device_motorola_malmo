@@ -46,6 +46,21 @@ lib_fixups: lib_fixups_user_type = {
 }
 
 
+def share_gesture_input(ctx, file, file_path, **kwargs):
+    # DoubleTapSensor grabs the double-tap input device at construction, even
+    # when nobody subscribes to dt-gesture. Take the existing path around
+    # EVIOCGRAB so sensors.malmo can also receive double and zero taps.
+    before = bytes.fromhex('8b 04 00 54 01 b2 88 52 22 00 80 52 81 00 a8 72 b8 1a 00 94')
+    after = bytes.fromhex('24 00 00 14') + before[4:]  # b.lt +0x90 -> b +0x90
+    with open(file_path, 'r+b') as stream:
+        data = stream.read()
+        if data.count(before) + data.count(after) != 1:
+            raise ValueError('Unrecognized Motorola DoubleTapSensor input grab')
+        if before in data:
+            stream.seek(data.index(before))
+            stream.write(after[:4])
+
+
 def fix_jiiov_touch(ctx, file, file_path, **kwargs):
     # getSensorProps packs navigation, detectInteraction, halHandlesDisplayTouches
     # and halControlsIllumination into one word. Only the third byte is set.
@@ -71,6 +86,8 @@ def fix_jiiov_touch(ctx, file, file_path, **kwargs):
 
 
 blob_fixups: blob_fixups_user_type = {
+    'vendor/lib64/sensors.moto.so': blob_fixup()
+        .call(share_gesture_input, need_tmp_dir=False),
     'vendor/bin/hw/android.hardware.biometrics.fingerprint@2.1-service-jv': blob_fixup()
         .call(fix_jiiov_touch, need_tmp_dir=False)
         .add_needed('libmalmo_jiiov.so'),
