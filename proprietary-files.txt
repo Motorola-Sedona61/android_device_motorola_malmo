@@ -656,18 +656,6 @@ vendor/etc/init/com.motorola.hardware.display.panel-service.rc
 vendor/etc/vintf/manifest/com.motorola.hardware.display.panel-service.xml
 vendor/lib64/com.motorola.hardware.display.panel-V1-ndk.so
 
-# Motorola Health
-vendor/bin/hw/motorola.hardware.health-service
-vendor/bin/hw/motorola.hardware.health.storage-service
-vendor/etc/init/motorola.hardware.health.service.rc
-vendor/etc/init/motorola.hardware.health.storage.service.rc
-vendor/etc/vintf/manifest/motorola.hardware.health.service.xml
-vendor/etc/vintf/manifest/motorola.hardware.health.storage.service.xml
-vendor/lib64/libmotohid.so
-vendor/lib64/motorola.hardware.health.aidl-V1-ndk.so
-vendor/lib64/motorola.hardware.health.storage.aidl-V1-ndk.so
-vendor/lib64/motorola.hardware.health.storage@1.0.so
-
 # Motorola Touch
 vendor/bin/hw/com.motorola.hardware.display.touch-service
 vendor/etc/init/com.motorola.hardware.display.touch-service.rc
