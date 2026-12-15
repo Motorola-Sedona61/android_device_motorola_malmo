@@ -612,26 +612,6 @@ vendor/lib64/libqc2audio_utils.so
 # Media Configs
 vendor/etc/media_codecs_c2_audio.xml
 
-# Media Firmware
-vendor/firmware/venus.mbn
-vendor/firmware/venus_4mb.mbn
-vendor/firmware/venus_4mb_ecdsa.mbn
-vendor/firmware/venus_4mb_unsigned.mbn
-vendor/firmware/venus_4mb_v6.mbn
-vendor/firmware/venus_4mb_v6_rsa.mbn
-vendor/firmware/venus_4mb_v7.mbn
-vendor/firmware/venus_5mb.mbn
-vendor/firmware/venus_5mb_ecdsa.mbn
-vendor/firmware/venus_5mb_unsigned.mbn
-vendor/firmware/venus_5mb_v6.mbn
-vendor/firmware/venus_5mb_v6_rsa.mbn
-vendor/firmware/venus_5mb_v7.mbn
-vendor/firmware/venus_ecdsa.mbn
-vendor/firmware/venus_unsigned.mbn
-vendor/firmware/venus_v6.mbn
-vendor/firmware/venus_v6_rsa.mbn
-vendor/firmware/venus_v7.mbn
-
 # Motorola Display
 vendor/bin/hw/com.motorola.hardware.display.panel-service
 vendor/etc/init/com.motorola.hardware.display.panel-service.rc
