@@ -100,7 +100,6 @@ BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX := 24
 DEVICE_MANIFEST_SKUS := blair
 DEVICE_MANIFEST_BLAIR_FILES := \
     $(DEVICE_PATH)/vintf/manifest_blair.xml \
-    device/motorola/sm6375-common/manifest_c2_video.xml \
     hardware/qcom-caf/sm6375-6.1/audio/primary-hal/configs/common/manifest_non_qmaa.xml \
     hardware/qcom-caf/sm6375-6.1/audio/primary-hal/configs/common/manifest_non_qmaa_extn.xml
 

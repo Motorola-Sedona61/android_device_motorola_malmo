@@ -62,7 +62,6 @@ PRODUCT_PACKAGES += \
 # Display
 TARGET_SCREEN_DENSITY := 400
 $(call soong_config_set,qtidisplay,allocator_aidl_only,true)
-$(call soong_config_set,qtidisplay,venus_nv12_128,true)
 
 PRODUCT_PACKAGES += \
     displaypanel.default \
@@ -93,10 +92,6 @@ PRODUCT_COPY_FILES += \
 # Keystore
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.keystore.app_attest_key.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.keystore.app_attest_key.xml
-
-# Media (Codec2 fence compat shim for stock libqcodec2_core)
-PRODUCT_PACKAGES += \
-    libcodec2_shim
 
 # NFC (NXP + eSE on de SKU)
 PRODUCT_PACKAGES += \
