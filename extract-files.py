@@ -61,33 +61,41 @@ def share_gesture_input(ctx, file, file_path, **kwargs):
             stream.write(after[:4])
 
 
-def fix_jiiov_touch(ctx, file, file_path, **kwargs):
-    # getSensorProps packs navigation, detectInteraction, halHandlesDisplayTouches
-    # and halControlsIllumination into one word. Only the third byte is set.
-    # Clear it to enable AIDL onPointerDown/UpWithContext on stock LineageOS.
+def fix_fingerprint_touch(ctx, file, file_path, **kwargs):
+    # Both stock AIDL services pack navigation, detectInteraction,
+    # halHandlesDisplayTouches and halControlsIllumination into one word.
+    # Clear only halHandlesDisplayTouches so Android forwards pointer events.
     before = bytes.fromhex('2a 00 a0 52 e9 23 41 39 82 62 01 91 e1 e3 01 91')
     after = bytes.fromhex('0a 00 a0 52') + before[4:]
     with open(file_path, 'r+b') as stream:
         data = stream.read()
         if data.count(before) + data.count(after) != 1:
-            raise ValueError('Unrecognized JIIOV getSensorProps, check the touch flags')
+            raise ValueError('Unrecognized fingerprint getSensorProps, check the touch flags')
+        if before in data:
+            stream.seek(data.index(before))
+            stream.write(after[:4])
+
+
+def fix_jiiov_touch(ctx, file, file_path, **kwargs):
+    with open(file_path, 'r+b') as stream:
+        data = stream.read()
         # Redirect only the service import. The shim calls the unmodified
         # anc.hal entry point, so ELF dependency order does not matter.
         symbol = b'AncExcuteCommand\x00'
         wrapper = b'JiiExcuteCommand\x00'
         if data.count(symbol) + data.count(wrapper) != 1:
             raise ValueError('Unrecognized JIIOV command import')
+        fix_fingerprint_touch(ctx, file, file_path, **kwargs)
         if symbol in data:
             stream.seek(data.index(symbol))
             stream.write(wrapper)
-        if before in data:
-            stream.seek(data.index(before))
-            stream.write(after)
 
 
 blob_fixups: blob_fixups_user_type = {
     'vendor/lib64/sensors.moto.so': blob_fixup()
         .call(share_gesture_input, need_tmp_dir=False),
+    'vendor/bin/hw/android.hardware.biometrics.fingerprint@2.1-goodixservice': blob_fixup()
+        .call(fix_fingerprint_touch, need_tmp_dir=False),
     'vendor/bin/hw/android.hardware.biometrics.fingerprint@2.1-service-jv': blob_fixup()
         .call(fix_jiiov_touch, need_tmp_dir=False)
         .add_needed('libmalmo_jiiov.so'),
