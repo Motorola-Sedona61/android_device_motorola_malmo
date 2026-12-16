@@ -85,7 +85,7 @@ PRODUCT_PACKAGES += \
     init.mmi.overlay.rc
 
 # Kernel modules (version follows the matching Malmo kernel prebuilt)
-GKI_RELEASE_FILE := $(KERNEL_PREBUILT_PATH)/kernel.release
+GKI_RELEASE_FILE := device/motorola/malmo-kernel/6.1/kernel.release
 ifeq ($(wildcard $(GKI_RELEASE_FILE)),)
 $(error Missing matching kernel release file: $(GKI_RELEASE_FILE))
 endif
