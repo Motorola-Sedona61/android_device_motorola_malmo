@@ -65,7 +65,7 @@ $(call soong_config_set,qtidisplay,allocator_aidl_only,true)
 
 PRODUCT_PACKAGES += \
     displaypanel.default \
-    fodbridge
+    paneldc
 
 # eUICC
 PRODUCT_PACKAGES += \

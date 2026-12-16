@@ -2,7 +2,7 @@
 # de Moto. El panel la pierde en cada encendido de pantalla, asi que se reaplica cada vez que
 # system_server marca la pantalla encendida (debug.tracing.screen_state=2).
 # Para desactivarla: setprop persist.vendor.panel.dc 0
-service vendor.paneldc /vendor/bin/fodbridge -c ${persist.vendor.panel.dc:-1}
+service vendor.paneldc /vendor/bin/paneldc -c ${persist.vendor.panel.dc:-1}
     user system
     group system
     oneshot

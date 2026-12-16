@@ -31,7 +31,7 @@ static AIBinder* panel_get(void) {
         ALOGW("%s no esta disponible", PANEL_SERVICE);
         return NULL;
     }
-    // The JIIOV service may already hold a typed proxy for this binder.
+    // Reuse an existing typed proxy if the binder already has one.
     const auto* existing = AIBinder_getClass(b);
     if (existing ? strcmp(AIBinder_Class_getDescriptor(existing), PANEL_DESCRIPTOR) != 0
                  : !AIBinder_associateClass(b, g_class)) {
