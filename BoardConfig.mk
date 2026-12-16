@@ -104,6 +104,9 @@ DEVICE_MANIFEST_BLAIR_FILES := \
     hardware/qcom-caf/sm6375-6.1/audio/primary-hal/configs/common/manifest_non_qmaa.xml \
     hardware/qcom-caf/sm6375-6.1/audio/primary-hal/configs/common/manifest_non_qmaa_extn.xml
 
+# Keep the default vendor manifest complete when no vendor SKU is provided.
+DEVICE_MANIFEST_FILE += $(DEVICE_MANIFEST_BLAIR_FILES)
+
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
     $(DEVICE_PATH)/vintf/compatibility_matrix.xml \
     hardware/motorola/vintf/device_framework_matrix.xml
