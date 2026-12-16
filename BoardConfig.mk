@@ -9,7 +9,7 @@ DEVICE_PATH := device/motorola/malmo
 SM6375_AUDIO_LEGACY_APR := false
 SM6375_LEGACY_VENDOR_STACK := false
 
-# Kernel (prebuilt RETIN GKI 6.1.145)
+# Kernel (prebuilt shared GKI 6.1 with Malmo board modules)
 KERNEL_PREBUILT_PATH := device/motorola/malmo-kernel/6.1
 BOARD_KERNEL_CMDLINE := \
     video=vfb:640x400,bpp=32,memsize=3072000 \
@@ -49,6 +49,7 @@ BOARD_EXCLUDE_KERNEL_FROM_RECOVERY_IMAGE := true
 TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/init/etc/fstab.qcom
 
 include device/motorola/sm6375-common/BoardConfigCommon.mk
+TARGET_KERNEL_CONFIG := malmo_prebuilt_defconfig
 
 # A/B
 AB_OTA_PARTITIONS += \

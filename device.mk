@@ -140,7 +140,7 @@ MALMO_RECOVERY_TOUCH_FIRMWARE := \
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/recovery/cargar_modulos.sh:$(TARGET_COPY_OUT_RECOVERY)/root/system/bin/cargar_modulos.sh \
-    $(foreach m,$(MALMO_RECOVERY_KERNEL_MODULES),$(LOCAL_PATH)/recovery/modules/$(m).ko:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib/modules-recovery/$(m).ko) \
+    $(foreach m,$(MALMO_RECOVERY_KERNEL_MODULES),device/motorola/malmo-kernel/6.1/vendor_modules/$(m).ko:$(TARGET_COPY_OUT_RECOVERY)/root/vendor/lib/modules-recovery/$(m).ko) \
     $(foreach f,$(MALMO_RECOVERY_TOUCH_FIRMWARE),vendor/motorola/malmo/proprietary/vendor/firmware/$(f):$(TARGET_COPY_OUT_RECOVERY)/root/vendor/firmware/$(f))
 
 # Sensors
