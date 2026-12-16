@@ -7,10 +7,6 @@
 #include <thread>
 
 namespace malmo {
-// Only the JIIOV AIDL service sends these extension commands on pointer events.
-constexpr int kDown = 13;
-constexpr int kUp = 14;
-
 class Illumination {
   public:
     using Clock = std::chrono::steady_clock;
@@ -33,7 +29,7 @@ class Illumination {
         std::lock_guard lock(mLock);
         if (mActive) return;
         mSetMode(true);
-        // Even an unsuccessful binder call may have changed the panel state.
+        // Even a failed request may have changed the panel state.
         mActive = true;
         mDeadline = Clock::now() + mLimit;
         mChanged.notify_one();

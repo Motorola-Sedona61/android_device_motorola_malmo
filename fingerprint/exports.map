@@ -1,0 +1,4 @@
+LIBBINDER_NDK {
+    global: MServiceManager_addService;
+    local: *;
+};

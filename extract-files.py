@@ -61,44 +61,36 @@ def share_gesture_input(ctx, file, file_path, **kwargs):
             stream.write(after[:4])
 
 
-def fix_fingerprint_touch(ctx, file, file_path, **kwargs):
-    # Both stock AIDL services pack navigation, detectInteraction,
-    # halHandlesDisplayTouches and halControlsIllumination into one word.
-    # Clear only halHandlesDisplayTouches so Android forwards pointer events.
+def wrap_fingerprint_service(ctx, file, file_path, **kwargs):
+    # Remove the previous getSensorProps/AncExcuteCommand hooks. The shared
+    # AIDL wrapper now owns pointer dispatch and illumination in source.
     before = bytes.fromhex('2a 00 a0 52 e9 23 41 39 82 62 01 91 e1 e3 01 91')
     after = bytes.fromhex('0a 00 a0 52') + before[4:]
     with open(file_path, 'r+b') as stream:
         data = stream.read()
         if data.count(before) + data.count(after) != 1:
             raise ValueError('Unrecognized fingerprint getSensorProps, check the touch flags')
-        if before in data:
-            stream.seek(data.index(before))
-            stream.write(after[:4])
-
-
-def fix_jiiov_touch(ctx, file, file_path, **kwargs):
-    with open(file_path, 'r+b') as stream:
-        data = stream.read()
-        # Redirect only the service import. The shim calls the unmodified
-        # anc.hal entry point, so ELF dependency order does not matter.
-        symbol = b'AncExcuteCommand\x00'
-        wrapper = b'JiiExcuteCommand\x00'
-        if data.count(symbol) + data.count(wrapper) != 1:
-            raise ValueError('Unrecognized JIIOV command import')
-        fix_fingerprint_touch(ctx, file, file_path, **kwargs)
-        if symbol in data:
-            stream.seek(data.index(symbol))
-            stream.write(wrapper)
+        original = b'AServiceManager_addService\x00'
+        wrapper = b'MServiceManager_addService\x00'
+        if data.count(original) + data.count(wrapper) != 1:
+            raise ValueError('Unrecognized fingerprint service registration')
+        updated = data.replace(after, before)
+        updated = updated.replace(b'JiiExcuteCommand\x00', b'AncExcuteCommand\x00')
+        updated = updated.replace(original, wrapper)
+        stream.seek(0)
+        stream.write(updated)
 
 
 blob_fixups: blob_fixups_user_type = {
     'vendor/lib64/sensors.moto.so': blob_fixup()
         .call(share_gesture_input, need_tmp_dir=False),
-    'vendor/bin/hw/android.hardware.biometrics.fingerprint@2.1-goodixservice': blob_fixup()
-        .call(fix_fingerprint_touch, need_tmp_dir=False),
-    'vendor/bin/hw/android.hardware.biometrics.fingerprint@2.1-service-jv': blob_fixup()
-        .call(fix_jiiov_touch, need_tmp_dir=False)
-        .add_needed('libmalmo_jiiov.so'),
+    (
+        'vendor/bin/hw/android.hardware.biometrics.fingerprint@2.1-goodixservice',
+        'vendor/bin/hw/android.hardware.biometrics.fingerprint@2.1-service-jv',
+    ): blob_fixup()
+        .call(wrap_fingerprint_service, need_tmp_dir=False)
+        .remove_needed('libmalmo_jiiov.so')
+        .add_needed('libmalmo_fingerprint.so'),
     (
         'vendor/bin/hw/vendor.qti.camera.provider-service_64',
         'vendor/lib64/camx.provider-impl.so',

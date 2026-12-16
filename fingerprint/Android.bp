@@ -1,9 +1,17 @@
 // SPDX-License-Identifier: Apache-2.0
 cc_library_shared {
-    name: "libmalmo_jiiov",
+    name: "libmalmo_fingerprint",
     vendor: true,
     compile_multilib: "64",
-    srcs: ["Illumination.cpp"],
-    shared_libs: ["anc.hal", "libbinder_ndk", "liblog"],
-    cflags: ["-Wall", "-Wextra", "-Werror", "-fvisibility=hidden"],
+    srcs: ["Fingerprint.cpp", "Panel.cpp"],
+    shared_libs: [
+        "android.hardware.biometrics.common-V3-ndk",
+        "android.hardware.biometrics.fingerprint-V3-ndk",
+        "android.hardware.keymaster-V4-ndk",
+        "libbinder_ndk",
+        "liblog",
+    ],
+    header_libs: ["libdrm_headers"],
+    cflags: ["-Wall", "-Wextra", "-Werror", "-Wno-deprecated-declarations"],
+    version_script: "exports.map",
 }
