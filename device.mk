@@ -84,8 +84,12 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     init.mmi.overlay.rc
 
-# Kernel modules (RETIN GKI 6.1.145 system_dlkm)
-GKI_VERSION := 6.1.145-android14-11-geaa643a2c0ee-ab14763719
+# Kernel modules (version follows the matching Malmo kernel prebuilt)
+GKI_RELEASE_FILE := $(KERNEL_PREBUILT_PATH)/kernel.release
+ifeq ($(wildcard $(GKI_RELEASE_FILE)),)
+$(error Missing matching kernel release file: $(GKI_RELEASE_FILE))
+endif
+GKI_VERSION := $(strip $(shell cat $(GKI_RELEASE_FILE)))
 PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,device/motorola/malmo-kernel/6.1/system_dlkm/$(GKI_VERSION)/,$(TARGET_COPY_OUT_SYSTEM_DLKM)/lib/modules/$(GKI_VERSION)/)
 
