@@ -101,11 +101,12 @@ BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX := 24
 DEVICE_MANIFEST_SKUS := blair
 DEVICE_MANIFEST_BLAIR_FILES := \
     $(DEVICE_PATH)/vintf/manifest_blair.xml \
+    $(COMMON_PATH)/manifest_c2_video.xml \
     hardware/qcom-caf/sm6375-6.1/audio/primary-hal/configs/common/manifest_non_qmaa.xml \
     hardware/qcom-caf/sm6375-6.1/audio/primary-hal/configs/common/manifest_non_qmaa_extn.xml
 
 # Keep the default vendor manifest complete when no vendor SKU is provided.
-DEVICE_MANIFEST_FILE += $(DEVICE_MANIFEST_BLAIR_FILES)
+DEVICE_MANIFEST_FILE += $(filter-out $(COMMON_PATH)/manifest_c2_video.xml,$(DEVICE_MANIFEST_BLAIR_FILES))
 
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
     $(DEVICE_PATH)/vintf/compatibility_matrix.xml \
