@@ -22,10 +22,6 @@ PRODUCT_COPY_FILES += \
 
 $(call inherit-product, device/motorola/sm6375-common/common.mk)
 
-# Wi-Fi board data
-PRODUCT_PACKAGES += \
-    firmware_bdwlan_malmo_symlink
-
 # Setup dalvik vm configs.
 $(call inherit-product, frameworks/native/build/phone-xhdpi-6144-dalvik-heap.mk)
 
